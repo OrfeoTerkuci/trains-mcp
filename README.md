@@ -3,8 +3,9 @@
 [![CI](https://github.com/OrfeoTerkuci/trains-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/OrfeoTerkuci/trains-mcp/actions/workflows/ci.yml)
 
 An [MCP](https://modelcontextprotocol.io) server that gives an AI assistant live information about
-Belgian trains: stations, departures and arrivals, trips between two stations, and disruptions.
-The data comes from the free [iRail](https://irail.be) API. You don't need a key.
+Belgian trains: stations, departures and arrivals, trips between two stations, one train with all
+its stops, and disruptions. The data comes from the free [iRail](https://irail.be) API. You don't
+need a key.
 
 - **Names in three languages.** "Bruxelles-Midi", "Brussel-Zuid" and "Brussels South" are the same
   station, and a small typo is fine. If a name fits several stations, the server lists them instead
@@ -23,6 +24,7 @@ It covers trains from station to station only: no addresses, no trams or metro, 
 | "When is the next train from Leuven?" | `next_trains(station="Leuven")` |
 | "Welke treinen komen om 18 uur aan in Gent-Sint-Pieters?" | `next_trains(station="Gent-Sint-Pieters", direction="arrivals", at="2026-12-28T18:00")` |
 | "I need to be in Leuven by 9 on Monday, coming from Gent-Sint-Pieters." | `plan_trip(origin="Gent-Sint-Pieters", destination="Leuven", arrive_by="2026-12-28T09:00")` |
+| "Where is the IC 2607 now, and when does it reach Leuven?" | `follow_train(train="IC 2607")` |
 | "Y a-t-il des travaux autour de Charleroi ?" | `disruptions(kind="planned", station="Charleroi", language="fr")` |
 | "Which stations does Antwerp have?" | `find_station(query="Antwerp", limit=20)` |
 
@@ -84,11 +86,15 @@ claude mcp add trains -- uvx --from git+https://github.com/OrfeoTerkuci/trains-m
 | `find_station` | `query`, `limit` (1–50, default 5) | Matching stations, best first: id, names in Dutch, French and English, coordinates, and whether the match is exact. |
 | `next_trains` | `station`, `direction` (`departures` or `arrivals`), `at`, `limit` (1–50, default 10), `language` | The next trains: destination or origin, scheduled and expected time, delay, cancellation, platform and platform change, and expected crowding if known. |
 | `plan_trip` | `origin`, `destination`, `depart_at` or `arrive_by`, `limit` (1–10, default 5), `language` | Trips with their duration, number of changes, alerts, and every leg: train, times, platforms, delay, and the time left to change. |
+| `follow_train` | `train`, `date`, `language` | One train: whether it's running, the last stop it reached, the next one, and all its stops with scheduled and expected times, delay, cancellation, platform and platform change. |
 | `disruptions` | `kind` (`all`, `disturbance` or `planned`), `station`, `language` | Current problems and planned works, with links. |
 
 - **Stations** are a name or an id from `find_station`.
 - **Times** need a date and a time, such as `2026-12-28T09:00`. Without an offset, that is Belgian
   time. Without a time, the tools start from now.
+- **Trains** are a type and number as the other tools return them, such as `IC 2607`, or just the
+  number. iRail ignores the type, so `L 2607` gives the same train.
+- **`date`** is today or later, such as `2026-12-28`.
 - **`language`** is `en` (default), `nl`, `fr` or `de`, for the station names and messages in the
   result.
 
@@ -100,6 +106,13 @@ All tools are read-only and return structured output.
   from then on.
 - iRail fails for dates too far from today, because it doesn't have that timetable. It doesn't say
   where the limit is.
+- `follow_train` knows the last stop and the next one, not where the train is in between.
+- `follow_train` is only live for today. For a later day it returns the timetable, without
+  platforms, delays or cancellations, and `live` is false. After midnight, a train that left the
+  evening before probably can't be followed live, because iRail counts it as the previous day's.
+- iRail can't follow every train that `next_trains` lists. Some international trains, such as
+  certain ICE and Eurostar trains, aren't found. For a few others, such as the S9 trains on
+  24 December 2026, iRail returns a server error each time.
 - SNCB/NMBS abbreviates station names in its messages, as in "Brux.-Midi/Brus.-Zuid". The `station`
   filter of `disruptions` can therefore miss some.
 - In the hour that occurs twice when daylight saving time ends, you can't choose which of the two
@@ -110,7 +123,7 @@ All tools are read-only and return structured output.
 | Variable | Default | Meaning |
 |---|---|---|
 | `IRAIL_RATE_PER_SEC` | `2` | Requests per second to iRail, at most 3. |
-| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals and trips. |
+| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains. |
 | `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions. |
 | `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list. |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
@@ -139,8 +152,8 @@ To try your own copy in an MCP client, use `uv` as `command`, with
 
 The tests never call the network. respx mocks every HTTP request, and any request without a mock
 fails the test. The fixtures in `tests/fixtures/` are real iRail responses from 24 December 2026,
-trimmed but with their values unchanged. No train was cancelled in them and no trip had a walking
-part, so the tests for those cases change a recorded response. To record the fixtures again:
+trimmed but with their values unchanged. They have no fully cancelled train and no trip with a
+walking part, so the tests for those cases change a recorded response. To record the fixtures again:
 
 ```powershell
 uv run python scripts/record_fixtures.py
@@ -152,7 +165,6 @@ Ubuntu with Python 3.14.
 ## Roadmap
 
 These are not in the first version:
-- Following one train by its number, with all its stops.
 - A door-to-door commute tool: from an address to the nearest station, with walking or bus time.
 - The composition of a train: carriages, toilets, space for bikes.
 - An eval that measures whether Claude uses the tools well.

@@ -33,6 +33,26 @@ first, because someone who has to be there by 9:00 rarely wants the 7:55 arrival
 **Changes.** `transfer_minutes` is computed from the expected times, not the timetable. A delay that
 breaks a connection shows up as a negative number.
 
+**Following a train.** iRail finds a train by its number and ignores the type: "L 3638" returns
+IC 3638. The server therefore sends the number only, and the result has the train's real name. A
+name written together, such as "S53687", goes to iRail as it is, because the line and the number
+can't be told apart without knowing the lines.
+
+iRail marks the stops that a train has reached, but those marks can't be used as they are:
+- Cancelled stops are marked too, so a train that starts halfway seems to have passed them all. The
+  server leaves cancelled stops out of the progress.
+- Hours after a train has arrived, the marks are gone, as if it still has to leave. If no stop is
+  marked and the expected arrival at the last stop has passed, the train has arrived.
+- A train with fewer than two stops left that aren't cancelled counts as cancelled.
+
+The result names the last stop reached and the next one. Anything more precise would be a guess.
+
+Only today is live. For other days iRail returns the timetable, with every delay at 0, so the result
+says `live: false` and has no progress. Past days are refused: a delay of 0 would look like a fact.
+
+For a few trains iRail returns a 500 every time, which looks the same as an outage. The error
+therefore also points to `next_trains`, which does show the train.
+
 **Validation at the boundary.** iRail sends every number and flag as a string. Lenient Pydantic wire
 models parse them and ignore unknown fields, so additions don't break anything. They are converted
 to strict output models: frozen, no extra fields, times with an offset, real URLs. A response that

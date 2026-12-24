@@ -1,0 +1,354 @@
+{
+ "version": "1.4",
+ "timestamp": "1798128196",
+ "vehicle": "BE.NMBS.EC9250",
+ "vehicleinfo": {
+  "name": "BE.NMBS.EC9250",
+  "shortname": "EC 9250",
+  "number": "9250",
+  "type": "EC",
+  "locationX": "4.632204",
+  "locationY": "51.356838",
+  "@id": "http://irail.be/vehicle/EC9250"
+ },
+ "stops": {
+  "number": "10",
+  "stop": [
+   {
+    "id": "0",
+    "station": "Rotterdam CS",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008400530",
+     "id": "BE.NMBS.008400530",
+     "name": "Rotterdam CS",
+     "locationX": "4.5",
+     "locationY": "51.916667",
+     "standardname": "Rotterdam CS"
+    },
+    "time": "1798125000",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798125000",
+    "scheduledArrivalTime": "1798125000",
+    "delay": "60",
+    "canceled": "0",
+    "departureDelay": "60",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "1",
+    "arrived": "1",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8400530/20261224/EC9250"
+   },
+   {
+    "id": "1",
+    "station": "Breda",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008400131",
+     "id": "BE.NMBS.008400131",
+     "name": "Breda",
+     "locationX": "4.7764",
+     "locationY": "51.594459",
+     "standardname": "Breda"
+    },
+    "time": "1798126920",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798126920",
+    "scheduledArrivalTime": "1798126440",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "1",
+    "arrived": "1",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8400131/20261224/EC9250"
+   },
+   {
+    "id": "2",
+    "station": "Noorderkempen (brecht)",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008821105",
+     "id": "BE.NMBS.008821105",
+     "name": "Noorderkempen (brecht)",
+     "locationX": "4.632204",
+     "locationY": "51.356838",
+     "standardname": "Noorderkempen"
+    },
+    "time": "1798128060",
+    "platform": "2",
+    "platforminfo": {
+     "name": "2",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798128060",
+    "scheduledArrivalTime": "1798128000",
+    "delay": "60",
+    "canceled": "0",
+    "departureDelay": "60",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "1",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8821105/20261224/EC9250"
+   },
+   {
+    "id": "3",
+    "station": "Antwerp-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008821006",
+     "id": "BE.NMBS.008821006",
+     "name": "Antwerp-Central",
+     "locationX": "4.421101",
+     "locationY": "51.2172",
+     "standardname": "Antwerpen-Centraal"
+    },
+    "time": "1798129140",
+    "platform": "24",
+    "platforminfo": {
+     "name": "24",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798129140",
+    "scheduledArrivalTime": "1798128960",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8821006/20261224/EC9250"
+   },
+   {
+    "id": "4",
+    "station": "Antwerp-Berchem",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008821121",
+     "id": "BE.NMBS.008821121",
+     "name": "Antwerp-Berchem",
+     "locationX": "4.432221",
+     "locationY": "51.19923",
+     "standardname": "Antwerpen-Berchem"
+    },
+    "time": "1798129500",
+    "platform": "9",
+    "platforminfo": {
+     "name": "9",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798129500",
+    "scheduledArrivalTime": "1798129380",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8821121/20261224/EC9250"
+   },
+   {
+    "id": "5",
+    "station": "Mechelen",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008822004",
+     "id": "BE.NMBS.008822004",
+     "name": "Mechelen",
+     "locationX": "4.482785",
+     "locationY": "51.017648",
+     "standardname": "Mechelen"
+    },
+    "time": "1798130340",
+    "platform": "12",
+    "platforminfo": {
+     "name": "12",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798130340",
+    "scheduledArrivalTime": "1798130220",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8822004/20261224/EC9250"
+   },
+   {
+    "id": "6",
+    "station": "Brussels Airport - Zaventem",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008819406",
+     "id": "BE.NMBS.008819406",
+     "name": "Brussels Airport - Zaventem",
+     "locationX": "4.482076",
+     "locationY": "50.896456",
+     "standardname": "Brussels Airport - Zaventem"
+    },
+    "time": "1798131240",
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798131240",
+    "scheduledArrivalTime": "1798130940",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8819406/20261224/EC9250"
+   },
+   {
+    "id": "7",
+    "station": "Brussels-North",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008812005",
+     "id": "BE.NMBS.008812005",
+     "name": "Brussels-North",
+     "locationX": "4.360846",
+     "locationY": "50.859663",
+     "standardname": "Brussel-Noord/Bruxelles-Nord"
+    },
+    "time": "1798132080",
+    "platform": "9",
+    "platforminfo": {
+     "name": "9",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798132080",
+    "scheduledArrivalTime": "1798131900",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "60",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8812005/20261224/EC9250"
+   },
+   {
+    "id": "8",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798132380",
+    "platform": "4",
+    "platforminfo": {
+     "name": "4",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798132380",
+    "scheduledArrivalTime": "1798132320",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261224/EC9250"
+   },
+   {
+    "id": "9",
+    "station": "Brussels-South/Brussels-Midi",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008814001",
+     "id": "BE.NMBS.008814001",
+     "name": "Brussels-South/Brussels-Midi",
+     "locationX": "4.336531",
+     "locationY": "50.835707",
+     "standardname": "Brussel-Zuid/Bruxelles-Midi"
+    },
+    "time": "1798132620",
+    "platform": "15",
+    "platforminfo": {
+     "name": "15",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798132620",
+    "scheduledArrivalTime": "1798132620",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0"
+   }
+  ]
+ }
+}

@@ -16,6 +16,7 @@ from trains_mcp.errors import (
 )
 from trains_mcp.irail import IRail
 from trains_mcp.models import Station, StationNames
+from trains_mcp.times import today
 from trains_mcp.upstream.client import UpstreamClient
 
 pytestmark = pytest.mark.anyio
@@ -220,6 +221,173 @@ class TestTrips:
         mock_irail(respx_mock, "/connections", "no_trip", status=404)
         with pytest.raises(NotFoundError, match="no trip from Gent-Sint-Pieters to Leuven"):
             await irail.trips(GENT, LEUVEN, "departure", None, 5, "en")
+
+
+class TestTrain:
+    async def test_standing_at_a_station(self, irail: IRail, respx_mock: respx.MockRouter) -> None:
+        route = mock_irail(respx_mock, "/vehicle", "train_running")
+        run = await irail.train("EC 9250", None, "en")
+        assert dict(route.calls.last.request.url.params) == {
+            "id": "9250",
+            "lang": "en",
+            "format": "json",
+        }
+        assert (run.train, run.live, run.status) == ("EC 9250", True, "running")
+        assert run.as_of.isoformat() == "2026-12-24T17:03:16+01:00"
+        assert len(run.stops) == 10
+        progress = [s.progress for s in run.stops]
+        assert progress == ["departed", "departed", "arrived", *["upcoming"] * 7]
+        assert (run.last_stop, run.next_stop) == (run.stops[2], run.stops[3])
+
+        first, last = run.stops[0], run.stops[-1]
+        assert (first.station.name, first.arrival, first.platform) == ("Rotterdam CS", None, None)
+        assert (last.station.id, last.departure) == ("BE.NMBS.008814001", None)
+        brussels_north = run.stops[7]
+        assert brussels_north.arrival is not None
+        assert brussels_north.departure is not None
+        assert brussels_north.arrival.scheduled.isoformat() == "2026-12-24T18:05:00+01:00"
+        assert brussels_north.arrival.expected is not None
+        assert brussels_north.arrival.expected.isoformat() == "2026-12-24T18:06:00+01:00"
+        assert brussels_north.arrival.delay_minutes == 1
+        assert brussels_north.departure.delay_minutes == 0
+        assert (brussels_north.platform, brussels_north.platform_changed) == ("9", False)
+
+    async def test_between_stations(self, irail: IRail, respx_mock: respx.MockRouter) -> None:
+        data = read_fixture("train_running")
+        data["stops"]["stop"][2]["left"] = "1"
+        respx_mock.get(f"{IRAIL_BASE_URL}/vehicle").respond(200, json=data)
+        run = await irail.train("EC 9250", None, "en")
+        assert run.last_stop is not None
+        assert run.last_stop.progress == "departed"
+        assert run.next_stop == run.stops[3]
+
+    @pytest.mark.parametrize("arrived", ["0", "1"])
+    async def test_not_departed(
+        self, irail: IRail, respx_mock: respx.MockRouter, arrived: str
+    ) -> None:
+        data = read_fixture("train_running")
+        for stop in data["stops"]["stop"]:
+            stop["arrived"] = stop["left"] = "0"
+        data["stops"]["stop"][0]["arrived"] = arrived
+        respx_mock.get(f"{IRAIL_BASE_URL}/vehicle").respond(200, json=data)
+        run = await irail.train("EC 9250", None, "en")
+        assert (run.status, run.last_stop, run.next_stop) == ("not_departed", None, run.stops[0])
+
+    async def test_cancelled_stops_do_not_count_as_passed(
+        self, irail: IRail, respx_mock: respx.MockRouter
+    ) -> None:
+        mock_irail(respx_mock, "/vehicle", "train_part_cancelled")
+        run = await irail.train("S10 2066", None, "en")
+        assert [s.progress for s in run.stops] == [None] * 3 + ["departed"] * 4 + ["arrived"]
+        cancelled = run.stops[2].departure
+        assert cancelled is not None
+        assert (cancelled.cancelled, cancelled.expected) == (True, None)
+        assert (run.stops[2].platform, run.stops[2].platform_changed) == ("9", True)
+        assert (run.status, run.last_stop, run.next_stop) == ("arrived", run.stops[-1], None)
+
+    async def test_a_run_that_ends_early(self, irail: IRail, respx_mock: respx.MockRouter) -> None:
+        data = read_fixture("train_running")
+        stops = data["stops"]["stop"]
+        stops[4]["departureCanceled"] = "1"
+        for stop in stops[5:]:
+            stop["arrivalCanceled"] = stop["departureCanceled"] = "1"
+        for stop in stops[:5]:
+            stop["arrived"] = "1"
+        respx_mock.get(f"{IRAIL_BASE_URL}/vehicle").respond(200, json=data)
+        run = await irail.train("EC 9250", None, "en")
+        assert (run.status, run.last_stop, run.next_stop) == ("arrived", run.stops[4], None)
+        assert [s.progress for s in run.stops[3:6]] == ["departed", "arrived", None]
+
+    async def test_a_train_that_serves_one_stop_is_cancelled(
+        self, irail: IRail, respx_mock: respx.MockRouter
+    ) -> None:
+        mock_irail(respx_mock, "/vehicle", "train_cut_off")
+        run = await irail.train("EUR 9363", None, "en")
+        assert (run.status, run.last_stop, run.next_stop) == ("cancelled", None, None)
+
+    async def test_fully_cancelled(self, irail: IRail, respx_mock: respx.MockRouter) -> None:
+        data = read_fixture("train_running")
+        for stop in data["stops"]["stop"]:
+            stop["arrivalCanceled"] = stop["departureCanceled"] = "1"
+        respx_mock.get(f"{IRAIL_BASE_URL}/vehicle").respond(200, json=data)
+        run = await irail.train("EC 9250", None, "en")
+        assert run.status == "cancelled"
+        assert {s.progress for s in run.stops} == {None}
+
+    async def test_finished_train_without_marked_stops(
+        self, irail: IRail, respx_mock: respx.MockRouter
+    ) -> None:
+        mock_irail(respx_mock, "/vehicle", "train_finished")
+        run = await irail.train("IC 3630", None, "en")
+        assert (run.status, run.last_stop, run.next_stop) == ("arrived", run.stops[-1], None)
+
+    async def test_another_day_is_only_the_timetable(
+        self, irail: IRail, respx_mock: respx.MockRouter
+    ) -> None:
+        route = mock_irail(respx_mock, "/vehicle", "train_other_day")
+        day = today() + timedelta(days=4)
+        run = await irail.train("IC 3638", day, "en")
+        assert route.calls.last.request.url.params["date"] == f"{day:%d%m%y}"
+        assert (run.live, run.status, run.last_stop, run.next_stop) == (
+            False,
+            "scheduled",
+            None,
+            None,
+        )
+        assert {s.progress for s in run.stops} == {None}
+
+    async def test_the_date_of_today_is_live(
+        self, irail: IRail, respx_mock: respx.MockRouter
+    ) -> None:
+        route = mock_irail(respx_mock, "/vehicle", "train_running")
+        assert (await irail.train("EC 9250", today(), "en")).live
+        assert "date" not in route.calls.last.request.url.params
+
+    async def test_a_past_day(self, irail: IRail) -> None:
+        with pytest.raises(InvalidInputError, match="in the past"):
+            await irail.train("IC 3638", today() - timedelta(days=1), "en")
+
+    @pytest.mark.parametrize(
+        ("name", "sent"),
+        [
+            ("IC 2607", "2607"),
+            (" ic  2607 ", "2607"),
+            ("2607", "2607"),
+            ("L 2778", "2778"),
+            ("S10 2067", "2067"),
+            ("S51-766", "766"),
+            ("train IC2607", "IC2607"),
+            ("s53687", "S53687"),
+            ("S3218650", "S3218650"),
+            ("BE.NMBS.S102067", "S102067"),
+        ],
+    )
+    async def test_names(
+        self, irail: IRail, respx_mock: respx.MockRouter, name: str, sent: str
+    ) -> None:
+        route = mock_irail(respx_mock, "/vehicle", "train_running")
+        await irail.train(name, None, "en")
+        assert route.calls.last.request.url.params["id"] == sent
+
+    @pytest.mark.parametrize("name", ["Leuven", "IC", "S1", "s10", "BE.NMBS.008892007", " "])
+    async def test_not_a_train_name(self, irail: IRail, name: str) -> None:
+        with pytest.raises(InvalidInputError, match="is not a train"):
+            await irail.train(name, None, "en")
+
+    async def test_a_train_that_irail_fails_on(
+        self, irail: IRail, respx_mock: respx.MockRouter
+    ) -> None:
+        respx_mock.get(f"{IRAIL_BASE_URL}/vehicle").respond(500)
+        with pytest.raises(UpstreamUnavailableError, match=r"HTTP 500 .* use next_trains"):
+            await irail.train("S9 3265", None, "en")
+
+    async def test_unknown_train(self, irail: IRail, respx_mock: respx.MockRouter) -> None:
+        mock_irail(respx_mock, "/vehicle", "unknown_train", status=404)
+        with pytest.raises(NotFoundError, match=r"no train 'IC 999999' today\. Check the number"):
+            await irail.train("IC 999999", None, "en")
+        day = today() + timedelta(days=1)
+        with pytest.raises(NotFoundError, match=f"on {day}, or doesn't have the timetable"):
+            await irail.train("IC 999999", day, "en")
 
 
 class TestDisruptions:

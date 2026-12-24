@@ -4,8 +4,8 @@ import asyncio
 import html
 import logging
 import re
-from collections.abc import Hashable, Iterable, Mapping
-from datetime import UTC, datetime
+from collections.abc import Hashable, Iterable, Mapping, Sequence
+from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
 import httpx
@@ -20,7 +20,7 @@ from pydantic import (
     ValidationError,
 )
 
-from trains_mcp.config import FAR_DATE
+from trains_mcp.config import FAR_DATE, TRAIN_NUMBER
 from trains_mcp.errors import (
     InvalidInputError,
     NotFoundError,
@@ -38,15 +38,20 @@ from trains_mcp.models import (
     Language,
     Leg,
     Link,
+    Progress,
     Station,
     StationNames,
     StationRef,
+    StopTime,
+    TrainRun,
+    TrainStatus,
+    TrainStop,
     Trip,
     TripPlan,
     TripStop,
 )
 from trains_mcp.stations import StationIndex, normalise
-from trains_mcp.times import from_unix
+from trains_mcp.times import from_unix, today
 from trains_mcp.upstream.cache import LoadingCache
 from trains_mcp.upstream.client import UpstreamClient
 
@@ -72,6 +77,7 @@ class IRail:
         self._stations = LoadingCache[StationIndex](stations_ttl, 1, name="stations")
         self._boards = LoadingCache[_Liveboard](live_ttl, name="boards")
         self._trips = LoadingCache[_Connections](live_ttl, name="trips")
+        self._trains = LoadingCache[_VehicleRun](live_ttl, name="trains")
         self._disruptions = LoadingCache[_Disturbances](disruptions_ttl, name="disruptions")
 
     async def aclose(self) -> None:
@@ -150,6 +156,39 @@ class IRail:
             total=len(found),
             trips=[_trip(c) for c in kept],
         )
+
+    async def train(self, name: str, day: date | None, language: Language) -> TrainRun:
+        number = TRAIN_NUMBER.search(name.strip().upper())
+        if number is None:
+            raise InvalidInputError(
+                f"{name!r} is not a train. Give its type and number, e.g. IC 2607, or its number."
+            )
+        now = today()
+        if day is not None and day < now:
+            raise InvalidInputError(
+                f"{day} is in the past. iRail doesn't keep the delays of earlier days."
+            )
+        live = day is None or day == now
+        params = {"id": number[1], "lang": language}
+        if day is not None and not live:
+            params["date"] = f"{day:%d%m%y}"
+        try:
+            wire = await self._trains.get_or_load(
+                _key(params), lambda: self._get("/vehicle", params, _VehicleRun)
+            )
+        except NotFoundError as exc:
+            when = "today" if live else f"on {day}, or doesn't have the timetable of that day"
+            raise NotFoundError(
+                f"iRail found no train {name!r} {when}. Check the number: a train may not run "
+                "every day. iRail can't follow some international trains, even if next_trains "
+                "lists them."
+            ) from exc
+        except UpstreamUnavailableError as exc:
+            raise UpstreamUnavailableError(
+                f"{exc} If other trains do work, iRail can't follow this one today: use "
+                "next_trains at one of its stations to see its delay there."
+            ) from exc
+        return _train_run(wire, live=live)
 
     async def disruptions(self, language: Language) -> Disruptions:
         params = {"lang": language}
@@ -290,17 +329,9 @@ class _Headsign(_Wire):
     name: str
 
 
-class _Call(_Wire):
-    time: int
-    delay: int
-    canceled: bool
+class _AtStation(_Wire):
     platforminfo: _Platform | None = None
     stationinfo: _Station
-    occupancy: _Occupancy = None
-
-    @property
-    def expected(self) -> int | None:
-        return None if self.canceled else self.time + self.delay
 
     @property
     def platform(self) -> str | None:
@@ -311,15 +342,23 @@ class _Call(_Wire):
     def platform_changed(self) -> bool:
         return self.platforminfo is not None and not self.platforminfo.normal
 
+
+class _Call(_AtStation):
+    time: int
+    delay: int
+    canceled: bool
+    occupancy: _Occupancy = None
+
+    @property
+    def expected(self) -> int | None:
+        return None if self.canceled else self.time + self.delay
+
     def stop(self) -> TripStop:
         return TripStop(
             station=self.stationinfo.ref(),
-            scheduled=from_unix(self.time),
-            expected=None if self.expected is None else from_unix(self.expected),
-            delay_minutes=_minutes(self.delay),
-            cancelled=self.canceled,
             platform=self.platform,
             platform_changed=self.platform_changed,
+            **_stop_time(self.time, self.delay, cancelled=self.canceled).model_dump(),
         )
 
 
@@ -380,6 +419,28 @@ class _Connections(_Wire):
     connection: list[_Connection]
 
 
+class _VehicleStop(_AtStation):
+    arrival_time: int = Field(validation_alias="scheduledArrivalTime")
+    arrival_delay: int = Field(validation_alias="arrivalDelay")
+    arrival_cancelled: bool = Field(validation_alias="arrivalCanceled")
+    arrived: bool
+    departure_time: int = Field(validation_alias="scheduledDepartureTime")
+    departure_delay: int = Field(validation_alias="departureDelay")
+    departure_cancelled: bool = Field(validation_alias="departureCanceled")
+    left: bool
+    extra: bool = Field(default=False, validation_alias="isExtraStop")
+
+
+class _VehicleStops(_Wire):
+    stop: Annotated[list[_VehicleStop], Field(min_length=1)]
+
+
+class _VehicleRun(_Wire):
+    timestamp: int
+    vehicleinfo: _Vehicle
+    stops: _VehicleStops
+
+
 class _DescriptionLink(_Wire):
     link: str
     text: str = ""
@@ -407,6 +468,15 @@ class _Disturbances(_Wire):
 
 def _minutes(seconds: int) -> int:
     return seconds // 60
+
+
+def _stop_time(scheduled: int, delay: int, *, cancelled: bool) -> StopTime:
+    return StopTime(
+        scheduled=from_unix(scheduled),
+        expected=None if cancelled else from_unix(scheduled + delay),
+        delay_minutes=_minutes(delay),
+        cancelled=cancelled,
+    )
 
 
 def _board_train(call: _BoardCall, direction: Direction) -> BoardTrain:
@@ -456,6 +526,70 @@ def _leg(departure: _LegEnd, arrival: _LegEnd, transfer_minutes: int | None) -> 
         crowding=departure.occupancy,
         transfer_minutes=transfer_minutes,
     )
+
+
+def _train_run(wire: _VehicleRun, *, live: bool) -> TrainRun:
+    calls = wire.stops.stop
+    final = len(calls) - 1
+    # iRail repeats the departure as an arrival at the first stop, and the reverse at the last.
+    arrivals = [
+        None
+        if i == 0
+        else _stop_time(c.arrival_time, c.arrival_delay, cancelled=c.arrival_cancelled)
+        for i, c in enumerate(calls)
+    ]
+    departures = [
+        None
+        if i == final
+        else _stop_time(c.departure_time, c.departure_delay, cancelled=c.departure_cancelled)
+        for i, c in enumerate(calls)
+    ]
+    served = [
+        i
+        for i, times in enumerate(zip(arrivals, departures, strict=True))
+        if any(t is not None and not t.cancelled for t in times)
+    ]
+    status, progress = _progress(calls, served, wire.timestamp) if live else ("scheduled", {})
+    stops = [
+        TrainStop(
+            station=call.stationinfo.ref(),
+            arrival=arrivals[i],
+            departure=departures[i],
+            platform=call.platform,
+            platform_changed=call.platform_changed,
+            extra=call.extra,
+            progress=progress.get(i),
+        )
+        for i, call in enumerate(calls)
+    ]
+    return TrainRun(
+        train=wire.vehicleinfo.shortname,
+        as_of=from_unix(wire.timestamp),
+        live=live,
+        status=status,
+        last_stop=next((s for s in reversed(stops) if s.progress in ("arrived", "departed")), None),
+        next_stop=next((s for s in stops if s.progress == "upcoming"), None),
+        stops=stops,
+    )
+
+
+def _progress(
+    calls: Sequence[_VehicleStop], served: Sequence[int], now: int
+) -> tuple[TrainStatus, dict[int, Progress]]:
+    """How far the train is, given the positions of the stops that aren't cancelled."""
+    if len(served) < 2:
+        return "cancelled", {}
+    first, last = served[0], served[-1]
+    reached = max((i for i in served if calls[i].arrived or calls[i].left), default=None)
+    # Hours after a train has arrived, iRail no longer marks any of its stops.
+    if reached is None and calls[last].arrival_time + calls[last].arrival_delay < now:
+        reached = last
+    if reached is None or (reached == first and not calls[first].left):
+        return "not_departed", dict.fromkeys(served, "upcoming")
+
+    progress: dict[int, Progress] = {i: "departed" if i < reached else "upcoming" for i in served}
+    progress[reached] = "departed" if calls[reached].left and reached != last else "arrived"
+    return "arrived" if reached == last else "running", progress
 
 
 def _alert(wire: _Alert) -> Alert:

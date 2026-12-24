@@ -26,10 +26,11 @@ from trains_mcp.models import (
     Language,
     StationMatch,
     StationMatches,
+    TrainRun,
     TripPlan,
 )
 from trains_mcp.stations import EXACT
-from trains_mcp.times import When, to_brussels
+from trains_mcp.times import Day, When, to_brussels
 from trains_mcp.upstream.client import UpstreamClient
 from trains_mcp.upstream.ratelimit import RateLimiter
 
@@ -37,11 +38,12 @@ logger = logging.getLogger(__name__)
 
 INSTRUCTIONS = """\
 Belgian trains (SNCB/NMBS), live, from iRail: stations, departures and arrivals, trips between two
-stations, and disruptions. Station arguments take a name in Dutch, French or English, or an id, so
-there is no need to call find_station first. Pass a name on as the user gave it, such as "Gent",
-unless the conversation makes clear which station they mean: if it fits several, the error lists
-them, so the user can choose. Times are Belgian local time. It covers trains from station to station
-only: no addresses, no trams or metro, no fares.
+stations, one train with all its stops, and disruptions. Station arguments take a name in Dutch,
+French or English, or an id, so there is no need to call find_station first. Pass a name on as the
+user gave it, such as "Gent", unless the conversation makes clear which station they mean: if it
+fits several, the error lists them, so the user can choose. To follow a train, use its name as
+next_trains and plan_trip return it, such as "IC 2607". Times are Belgian local time. It covers
+trains from station to station only: no addresses, no trams or metro, no fares.
 """
 
 READ_ONLY = ToolAnnotations(
@@ -184,6 +186,33 @@ async def plan_trip(
         )
 
 
+async def follow_train(
+    train: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description=(
+                "Type and number as the other tools return them, e.g. IC 2607 or S10 2067. The "
+                "number alone also works."
+            ),
+        ),
+    ],
+    ctx: Context[AppContext],
+    date: Annotated[
+        Day | None,
+        Field(description="A later day, e.g. 2026-12-28, for the timetable only. Default: today."),
+    ] = None,
+    language: LanguageArgument = "en",
+) -> TrainRun:
+    """Follow one train: all its stops with times, delays, platforms and cancellations.
+
+    It says which stop the train reached last and which one is next, not where it is in between.
+    iRail finds a train by its number and ignores the type, so check the train in the result.
+    """
+    with reporting_errors():
+        return await _irail(ctx).train(train, date, language)
+
+
 async def disruptions(
     ctx: Context[AppContext],
     kind: Annotated[
@@ -236,7 +265,7 @@ def create_server(settings: Settings) -> MCPServer[AppContext]:
         lifespan=lifespan,
         log_level=settings.log_level,
     )
-    for tool in (find_station, next_trains, plan_trip, disruptions):
+    for tool in (find_station, next_trains, plan_trip, follow_train, disruptions):
         server.tool(annotations=READ_ONLY)(tool)
     return server
 

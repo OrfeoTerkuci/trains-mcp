@@ -38,8 +38,10 @@ logger = logging.getLogger(__name__)
 INSTRUCTIONS = """\
 Belgian trains (SNCB/NMBS), live, from iRail: stations, departures and arrivals, trips between two
 stations, and disruptions. Station arguments take a name in Dutch, French or English, or an id, so
-there is no need to call find_station first. Times are Belgian local time. It covers trains from
-station to station only: no addresses, no trams or metro, no fares.
+there is no need to call find_station first. Pass a name on as the user gave it, such as "Gent",
+unless the conversation makes clear which station they mean: if it fits several, the error lists
+them, so the user can choose. Times are Belgian local time. It covers trains from station to station
+only: no addresses, no trams or metro, no fares.
 """
 
 READ_ONLY = ToolAnnotations(

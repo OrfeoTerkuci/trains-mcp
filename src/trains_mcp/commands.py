@@ -10,7 +10,7 @@ from collections.abc import Awaitable
 
 from trains_mcp import server
 from trains_mcp.config import Settings
-from trains_mcp.errors import ConfigError, TrainsError
+from trains_mcp.errors import ConfigError, NotFoundError, TrainsError
 from trains_mcp.irail import IRail
 from trains_mcp.log import configure_logging
 
@@ -40,6 +40,7 @@ async def check(settings: Settings) -> int:
             _report("stations", _stations(irail)),
             _report("departures", _departures(irail)),
             _report("trips", _trips(irail)),
+            _report("train", _train(irail)),
             _report("disruptions", _disruptions(irail)),
         )
     finally:
@@ -72,6 +73,18 @@ async def _trips(irail: IRail) -> str:
     origin, destination = stations.resolve(CHECK_ORIGIN), stations.resolve(CHECK_DESTINATION)
     plan = await irail.trips(origin, destination, "departure", None, 1, "en")
     return f"{plan.total} trips from {origin.name} to {destination.name}"
+
+
+async def _train(irail: IRail) -> str:
+    # Train numbers change with the timetable, so follow one that runs now.
+    stations = await irail.stations()
+    origin, destination = stations.resolve(CHECK_ORIGIN), stations.resolve(CHECK_DESTINATION)
+    plan = await irail.trips(origin, destination, "departure", None, 1, "en")
+    trains = [leg.train for trip in plan.trips for leg in trip.legs if leg.train is not None]
+    if not trains:
+        raise NotFoundError(f"No train from {origin.name} to {destination.name} to follow.")
+    run = await irail.train(trains[0], None, "en")
+    return f"{run.train} with {len(run.stops)} stops"
 
 
 async def _disruptions(irail: IRail) -> str:

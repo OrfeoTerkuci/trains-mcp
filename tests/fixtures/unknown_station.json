@@ -1,0 +1,6 @@
+{
+ "exception": "RequestedStopNotFoundException",
+ "message": "Invalid request, value 'BE.NMBS.009999999' for parameter 'id' is invalid: Requested stop not found: BE.NMBS.009999999",
+ "at": "LiveboardV1Controller.java:128",
+ "stackTrace": []
+}

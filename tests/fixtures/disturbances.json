@@ -1,0 +1,141 @@
+{
+ "version": "1.4",
+ "timestamp": "1798114654",
+ "disturbance": [
+  {
+   "id": "0",
+   "title": "Charleroi-Central - Marchienne-au-Pont",
+   "description": "During the weekend of 6-7/02 Infrabel is working on the track.\n\nThe route and departure times of the IC trains Anvers-Central / Antwerpen-Centraal - Brux.-Midi/Brus.-Zuid - Charleroi-Central change.\nThe departure times of the S62 trains La Louvière-Centre - Manage - Charleroi-Central change.\n\nThe travel planner takes these changes into account.",
+   "type": "planned",
+   "link": "http://www.belgianrail.be/jp/nmbs-realtime/help.exe/en?tpl=showmap_external&tplParamHimMsgInfoGroup=works&messageID=116527&channelFilter=rss_line_90&",
+   "timestamp": "1798064602",
+   "richtext": "During the weekend of 6-7/02 Infrabel is working on the track.\n\nThe route and departure times of the IC trains Anvers-Central / Antwerpen-Centraal - Brux.-Midi/Brus.-Zuid - Charleroi-Central change.\nThe departure times of the S62 trains La Louvière-Centre - Manage - Charleroi-Central change.\n\nThe travel planner takes these changes into account.",
+   "descriptionLinks": {
+    "number": "1",
+    "descriptionLink": [
+     {
+      "id": "0",
+      "link": "http://www.belgianrail.be/jp/nmbs-realtime/help.exe/en?tpl=showmap_external&tplParamHimMsgInfoGroup=works&messageID=116527&channelFilter=rss_line_90&",
+      "text": "Read more"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1",
+   "title": "Tamines - Charleroi-Central",
+   "description": "During the weekend of 06-07/02 Infrabel is working on the track.\n\nAn SNCB-NMBS bus runs between Tamines and Charleroi-Central.\nAn SNCB-NMBS bus runs between Tamines and Chatelet.\n\nThe travel planner takes these changes into account. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nEn savoir plus sur les bus SNCB (FAQ) \nMeer info over de NMBS-bussen (FAQ)",
+   "type": "planned",
+   "link": "https://www.belgiantrain.be/fr/support/faq/faq-routes-schedules/faq-bus",
+   "timestamp": "1797985928",
+   "richtext": "During the weekend of 06-07/02 Infrabel is working on the track.\n\nAn SNCB-NMBS bus runs between Tamines and Charleroi-Central.\nAn SNCB-NMBS bus runs between Tamines and Chatelet.\n\nThe travel planner takes these changes into account. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nEn savoir plus sur les bus SNCB (FAQ) \nMeer info over de NMBS-bussen (FAQ)",
+   "descriptionLinks": {
+    "number": "2",
+    "descriptionLink": [
+     {
+      "id": "0",
+      "link": "https://www.belgiantrain.be/fr/support/faq/faq-routes-schedules/faq-bus",
+      "text": "En savoir plus sur les bus SNCB (FAQ)  "
+     },
+     {
+      "id": "1",
+      "link": "https://www.belgiantrain.be/nl/support/faq/faq-routes-schedules/faq-bus ",
+      "text": "Meer info over de NMBS-bussen (FAQ)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2",
+   "title": "Brux./Brus.-Luxemb. - Ottignies",
+   "description": "During the weekends of 9-10 and 23-24/01 Infrabel is working on the track.\n\nAn SNCB-NMBS bus replaces most trains between Brux./Brus.-Luxemb. and Ottignies.\nAttention, these buses also stop at Germoir / Mouterij.\n\nThe route of the trains below change: \nIC Brux.-Midi/Brus.-Zuid - Namur / Namen - Arlon/Luxembourg (LU)\nIC Brux.-Midi/Brus.-Zuid - Namur / Namen - Dinant\nS8 Brux.-Midi/Brus.-Zuid - Ottignies - Louvain-la-Neuve\nS8 Zottegem - Brux.-/ Brus-Centr. - Louvain-la-Neuve\n\nThe travel planner takes these changes into account. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nMeer info\nPlus d'infos\nOù prendre mon bus ?\nWaar is mijn bushalte?",
+   "type": "planned",
+   "link": "https://www.belgiantrain.be/nl/news/works-bru-lux-ottignies",
+   "timestamp": "1797859010",
+   "richtext": "During the weekends of 9-10 and 23-24/01 Infrabel is working on the track.\n\nAn SNCB-NMBS bus replaces most trains between Brux./Brus.-Luxemb. and Ottignies.\nAttention, these buses also stop at Germoir / Mouterij.\n\nThe route of the trains below change: \nIC Brux.-Midi/Brus.-Zuid - Namur / Namen - Arlon/Luxembourg (LU)\nIC Brux.-Midi/Brus.-Zuid - Namur / Namen - Dinant\nS8 Brux.-Midi/Brus.-Zuid - Ottignies - Louvain-la-Neuve\nS8 Zottegem - Brux.-/ Brus-Centr. - Louvain-la-Neuve\n\nThe travel planner takes these changes into account. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nMeer info\nPlus d'infos\nOù prendre mon bus ?\nWaar is mijn bushalte?",
+   "descriptionLinks": {
+    "number": "4",
+    "descriptionLink": [
+     {
+      "id": "0",
+      "link": "https://www.belgiantrain.be/nl/news/works-bru-lux-ottignies",
+      "text": "Meer info"
+     },
+     {
+      "id": "1",
+      "link": "https://www.belgiantrain.be/fr/news/works-bru-lux-ottignies",
+      "text": "Plus d'infos"
+     },
+     {
+      "id": "2",
+      "link": "https://www.belgianrail.be/jp/download/brail_him/1797859010365_FR_2701337_aff1_S.pdf",
+      "text": "Où prendre mon bus ?"
+     },
+     {
+      "id": "3",
+      "link": "https://www.belgianrail.be/jp/download/brail_him/1797859010377_NL_2701337_aff1_S.pdf",
+      "text": "Waar is mijn bushalte?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3",
+   "title": "Brux.-Midi/Brus.-Zuid - Nivelles / Nijvel",
+   "description": "During the weekends of 23-24/01 Infrabel is working on the track.\n\nAn SNCB-NMBS bus replaces all trains between Brux.-Midi/Brus.-Zuid and Nivelles / Nijvel.\nAttention, the multi-arrêts bus/stopbussen do not stop at De Hoek and Holleken. They also stop at Moensberg. \n\nThe route and departure times of the S19-trains running between Landen/Brussels Airport-Zaventem and Nivelles / Nijvel change.\nYou can use buses and trams of De Lijn and STIB with your train ticket.\n\nPlan your journey through belgiantrain.be or the SNCB-NMBS app. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nPlus d'infos\nMeer info\nOù prendre mon bus ?\nWaar is mijn bushalte?",
+   "type": "planned",
+   "link": "https://www.belgiantrain.be/fr/news/works-bruxelles-nivelles",
+   "timestamp": "1797331517",
+   "richtext": "During the weekends of 23-24/01 Infrabel is working on the track.\n\nAn SNCB-NMBS bus replaces all trains between Brux.-Midi/Brus.-Zuid and Nivelles / Nijvel.\nAttention, the multi-arrêts bus/stopbussen do not stop at De Hoek and Holleken. They also stop at Moensberg. \n\nThe route and departure times of the S19-trains running between Landen/Brussels Airport-Zaventem and Nivelles / Nijvel change.\nYou can use buses and trams of De Lijn and STIB with your train ticket.\n\nPlan your journey through belgiantrain.be or the SNCB-NMBS app. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nPlus d'infos\nMeer info\nOù prendre mon bus ?\nWaar is mijn bushalte?",
+   "descriptionLinks": {
+    "number": "4",
+    "descriptionLink": [
+     {
+      "id": "0",
+      "link": "https://www.belgiantrain.be/fr/news/works-bruxelles-nivelles",
+      "text": "Plus d'infos"
+     },
+     {
+      "id": "1",
+      "link": "https://www.belgiantrain.be/nl/news/works-bruxelles-nivelles",
+      "text": "Meer info"
+     },
+     {
+      "id": "2",
+      "link": "https://www.belgianrail.be/jp/download/brail_him/1797331517156_FR_2701356_S.pdf",
+      "text": "Où prendre mon bus ?"
+     },
+     {
+      "id": "3",
+      "link": "https://www.belgianrail.be/jp/download/brail_him/1797331517176_NL_2701356_S.pdf",
+      "text": "Waar is mijn bushalte?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "4",
+   "title": "Verviers-Central / Verviers-Centraal - Spa",
+   "description": "On Monday 28/12 Infrabel is working on the track.\n\nAn SNCB-NMBS bus replaces some L trains Welkenraedt - Verviers-Central / Verviers-Centraal - Spa-Géronstère between Verviers-Central / Verviers-Centraal and Spa.\nThis bus does not stop in Spa-Géronstère.\n\nThe travel planner takes these changes into account. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nOù prendre mon bus ?\nWaar is mijn bushalte?",
+   "type": "planned",
+   "link": "https://www.belgianrail.be/jp/download/brail_him/1795683869087_FR_2612072_S.pdf",
+   "timestamp": "1795683869",
+   "richtext": "On Monday 28/12 Infrabel is working on the track.\n\nAn SNCB-NMBS bus replaces some L trains Welkenraedt - Verviers-Central / Verviers-Centraal - Spa-Géronstère between Verviers-Central / Verviers-Centraal and Spa.\nThis bus does not stop in Spa-Géronstère.\n\nThe travel planner takes these changes into account. The departure times of the NMBS buses are subject to traffic conditions. The journey time may therefore be extended. \n\nOù prendre mon bus ?\nWaar is mijn bushalte?",
+   "descriptionLinks": {
+    "number": "2",
+    "descriptionLink": [
+     {
+      "id": "0",
+      "link": "https://www.belgianrail.be/jp/download/brail_him/1795683869087_FR_2612072_S.pdf",
+      "text": "Où prendre mon bus ?"
+     },
+     {
+      "id": "1",
+      "link": "https://www.belgianrail.be/jp/download/brail_him/1795683869107_NL_2612072_S.pdf",
+      "text": "Waar is mijn bushalte?"
+     }
+    ]
+   }
+  }
+ ]
+}

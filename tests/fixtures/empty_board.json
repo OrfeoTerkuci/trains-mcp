@@ -1,0 +1,17 @@
+{
+ "version": "1.4",
+ "timestamp": "1798114756",
+ "station": "'s Hertogenbosch",
+ "stationinfo": {
+  "@id": "http://irail.be/stations/NMBS/008400319",
+  "id": "BE.NMBS.008400319",
+  "name": "'s Hertogenbosch",
+  "locationX": "5.294278",
+  "locationY": "51.69042",
+  "standardname": "'s Hertogenbosch"
+ },
+ "departures": {
+  "number": "0",
+  "departure": []
+ }
+}

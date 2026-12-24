@@ -1,0 +1,210 @@
+{
+ "version": "1.4",
+ "timestamp": "1798114802",
+ "connection": [
+  {
+   "id": "0",
+   "departure": {
+    "delay": "0",
+    "station": "Charleroi-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008872009",
+     "id": "BE.NMBS.008872009",
+     "name": "Charleroi-Central",
+     "locationX": "4.438567",
+     "locationY": "50.40471",
+     "standardname": "Charleroi-Central"
+    },
+    "time": "1801904580",
+    "vehicle": "BE.NMBS.IC3110",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC3110",
+     "shortname": "IC 3110",
+     "number": "3110",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC3110"
+    },
+    "platform": "9",
+    "platforminfo": {
+     "name": "9",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "4",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Marchienne-au-Pont",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008871100",
+        "id": "BE.NMBS.008871100",
+        "name": "Marchienne-au-Pont",
+        "locationX": "4.394223",
+        "locationY": "50.412171",
+        "standardname": "Marchienne-au-Pont"
+       },
+       "scheduledArrivalTime": "1801904940",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1801905000",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Luttre",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008871308",
+        "id": "BE.NMBS.008871308",
+        "name": "Luttre",
+        "locationX": "4.38412",
+        "locationY": "50.505856",
+        "standardname": "Luttre"
+       },
+       "scheduledArrivalTime": "1801905540",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1801905600",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Nivelles",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814209",
+        "id": "BE.NMBS.008814209",
+        "name": "Nivelles",
+        "locationX": "4.335065",
+        "locationY": "50.599641",
+        "standardname": "Nivelles"
+       },
+       "scheduledArrivalTime": "1801906140",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1801906200",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "3",
+       "station": "Braine-l'Alleud",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814258",
+        "id": "BE.NMBS.008814258",
+        "name": "Braine-l'Alleud",
+        "locationX": "4.375526",
+        "locationY": "50.684778",
+        "standardname": "Braine-l'Alleud"
+       },
+       "scheduledArrivalTime": "1801906740",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1801906800",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8872009/20270206/IC3110",
+    "direction": {
+     "name": "Antwerp-Berchem"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Brussels-South/Brussels-Midi",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008814001",
+     "id": "BE.NMBS.008814001",
+     "name": "Brussels-South/Brussels-Midi",
+     "locationX": "4.336531",
+     "locationY": "50.835707",
+     "standardname": "Brussel-Zuid/Bruxelles-Midi"
+    },
+    "time": "1801907700",
+    "vehicle": "BE.NMBS.IC3110",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC3110",
+     "shortname": "IC 3110",
+     "number": "3110",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC3110"
+    },
+    "platform": "20",
+    "platforminfo": {
+     "name": "20",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Antwerp-Berchem"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8814001/20270206/IC3110"
+   },
+   "duration": "3120",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "1",
+    "alert": [
+     {
+      "id": "0",
+      "header": "Charleroi-Central - Marchienne-au-Pont",
+      "description": "During the weekend of 6-7/02 Infrabel is working on the track. The departure times of this train change. The travel planner takes these changes into account.",
+      "lead": "Charleroi-Central - Marchienne-au-Pont",
+      "startTime": "1801879200",
+      "endTime": "1802041140"
+     }
+    ]
+   }
+  }
+ ]
+}

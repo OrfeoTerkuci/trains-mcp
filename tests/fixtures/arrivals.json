@@ -1,0 +1,150 @@
+{
+ "version": "1.4",
+ "timestamp": "1798114743",
+ "station": "Ghent-Sint-Pieters",
+ "stationinfo": {
+  "@id": "http://irail.be/stations/NMBS/008892007",
+  "id": "BE.NMBS.008892007",
+  "name": "Ghent-Sint-Pieters",
+  "locationX": "3.710675",
+  "locationY": "51.035896",
+  "standardname": "Gent-Sint-Pieters"
+ },
+ "arrivals": {
+  "number": "23",
+  "arrival": [
+   {
+    "id": "0",
+    "station": "Oostende",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008891702",
+     "id": "BE.NMBS.008891702",
+     "name": "Oostende",
+     "locationX": "2.925809",
+     "locationY": "51.228212",
+     "standardname": "Oostende"
+    },
+    "time": "1798114800",
+    "delay": "0",
+    "canceled": "0",
+    "arrived": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC512",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC512",
+     "shortname": "IC 512",
+     "number": "512",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC512"
+    },
+    "platform": "10",
+    "platforminfo": {
+     "name": "10",
+     "normal": "1"
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261224/IC512"
+   },
+   {
+    "id": "1",
+    "station": "Brussels Airport - Zaventem",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008819406",
+     "id": "BE.NMBS.008819406",
+     "name": "Brussels Airport - Zaventem",
+     "locationX": "4.482076",
+     "locationY": "50.896456",
+     "standardname": "Brussels Airport - Zaventem"
+    },
+    "time": "1798114800",
+    "delay": "0",
+    "canceled": "0",
+    "arrived": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC2233",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2233",
+     "shortname": "IC 2233",
+     "number": "2233",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2233"
+    },
+    "platform": "8",
+    "platforminfo": {
+     "name": "8",
+     "normal": "1"
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261224/IC2233"
+   },
+   {
+    "id": "2",
+    "station": "Poperinge",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008896735",
+     "id": "BE.NMBS.008896735",
+     "name": "Poperinge",
+     "locationX": "2.736343",
+     "locationY": "50.854449",
+     "standardname": "Poperinge"
+    },
+    "time": "1798115040",
+    "delay": "0",
+    "canceled": "0",
+    "arrived": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC734",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC734",
+     "shortname": "IC 734",
+     "number": "734",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC734"
+    },
+    "platform": "4",
+    "platforminfo": {
+     "name": "4",
+     "normal": "1"
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261224/IC734"
+   },
+   {
+    "id": "3",
+    "station": "Antwerp-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008821006",
+     "id": "BE.NMBS.008821006",
+     "name": "Antwerp-Central",
+     "locationX": "4.421101",
+     "locationY": "51.2172",
+     "standardname": "Antwerpen-Centraal"
+    },
+    "time": "1798115520",
+    "delay": "60",
+    "canceled": "0",
+    "arrived": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC712",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC712",
+     "shortname": "IC 712",
+     "number": "712",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC712"
+    },
+    "platform": "5",
+    "platforminfo": {
+     "name": "5",
+     "normal": "0"
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261224/IC712"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1046 @@
+{
+ "version": "1.4",
+ "timestamp": "1798114799",
+ "connection": [
+  {
+   "id": "0",
+   "departure": {
+    "delay": "0",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798444800",
+    "vehicle": "BE.NMBS.IC1508",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC1508",
+     "shortname": "IC 1508",
+     "number": "1508",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC1508"
+    },
+    "platform": "11",
+    "platforminfo": {
+     "name": "11",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "3",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-South/Brussels-Midi",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814001",
+        "id": "BE.NMBS.008814001",
+        "name": "Brussels-South/Brussels-Midi",
+        "locationX": "4.336531",
+        "locationY": "50.835707",
+        "standardname": "Brussel-Zuid/Bruxelles-Midi"
+       },
+       "scheduledArrivalTime": "1798446420",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798446960",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels-Central",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008813003",
+        "id": "BE.NMBS.008813003",
+        "name": "Brussels-Central",
+        "locationX": "4.356801",
+        "locationY": "50.845658",
+        "standardname": "Brussel-Centraal/Bruxelles-Central"
+       },
+       "scheduledArrivalTime": "1798447200",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798447260",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798447500",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798447680",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261228/IC1508",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798448640",
+    "vehicle": "BE.NMBS.IC1508",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC1508",
+     "shortname": "IC 1508",
+     "number": "1508",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC1508"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261228/IC1508"
+   },
+   "duration": "3840",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "1",
+   "departure": {
+    "delay": "0",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798446360",
+    "vehicle": "BE.NMBS.IC508",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC508",
+     "shortname": "IC 508",
+     "number": "508",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC508"
+    },
+    "platform": "10",
+    "platforminfo": {
+     "name": "10",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "3",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-South/Brussels-Midi",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814001",
+        "id": "BE.NMBS.008814001",
+        "name": "Brussels-South/Brussels-Midi",
+        "locationX": "4.336531",
+        "locationY": "50.835707",
+        "standardname": "Brussel-Zuid/Bruxelles-Midi"
+       },
+       "scheduledArrivalTime": "1798447980",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798448160",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels-Central",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008813003",
+        "id": "BE.NMBS.008813003",
+        "name": "Brussels-Central",
+        "locationX": "4.356801",
+        "locationY": "50.845658",
+        "standardname": "Brussel-Centraal/Bruxelles-Central"
+       },
+       "scheduledArrivalTime": "1798448400",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798448460",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798448700",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798448880",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261228/IC508",
+    "direction": {
+     "name": "Eupen"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798449780",
+    "vehicle": "BE.NMBS.IC508",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC508",
+     "shortname": "IC 508",
+     "number": "508",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC508"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Eupen"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261228/IC508"
+   },
+   "duration": "3420",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "2",
+   "departure": {
+    "delay": "0",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798447260",
+    "vehicle": "BE.NMBS.IC2808",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2808",
+     "shortname": "IC 2808",
+     "number": "2808",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2808"
+    },
+    "platform": "10",
+    "platforminfo": {
+     "name": "10",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "4",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-South/Brussels-Midi",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814001",
+        "id": "BE.NMBS.008814001",
+        "name": "Brussels-South/Brussels-Midi",
+        "locationX": "4.336531",
+        "locationY": "50.835707",
+        "standardname": "Brussel-Zuid/Bruxelles-Midi"
+       },
+       "scheduledArrivalTime": "1798448880",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798449180",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels-Central",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008813003",
+        "id": "BE.NMBS.008813003",
+        "name": "Brussels-Central",
+        "locationX": "4.356801",
+        "locationY": "50.845658",
+        "standardname": "Brussel-Centraal/Bruxelles-Central"
+       },
+       "scheduledArrivalTime": "1798449420",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798449480",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798449720",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798449900",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "3",
+       "station": "Brussels Airport - Zaventem",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008819406",
+        "id": "BE.NMBS.008819406",
+        "name": "Brussels Airport - Zaventem",
+        "locationX": "4.482076",
+        "locationY": "50.896456",
+        "standardname": "Brussels Airport - Zaventem"
+       },
+       "scheduledArrivalTime": "1798450560",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798450680",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261228/IC2808",
+    "direction": {
+     "name": "Liège-Guillemins"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798451460",
+    "vehicle": "BE.NMBS.IC2808",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2808",
+     "shortname": "IC 2808",
+     "number": "2808",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2808"
+    },
+    "platform": "4",
+    "platforminfo": {
+     "name": "4",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Liège-Guillemins"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261228/IC2808"
+   },
+   "duration": "4200",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "3",
+   "departure": {
+    "delay": "0",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798448160",
+    "vehicle": "BE.NMBS.IC409",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC409",
+     "shortname": "IC 409",
+     "number": "409",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC409"
+    },
+    "platform": "9",
+    "platforminfo": {
+     "name": "9",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "3",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-South/Brussels-Midi",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814001",
+        "id": "BE.NMBS.008814001",
+        "name": "Brussels-South/Brussels-Midi",
+        "locationX": "4.336531",
+        "locationY": "50.835707",
+        "standardname": "Brussel-Zuid/Bruxelles-Midi"
+       },
+       "scheduledArrivalTime": "1798449780",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798450080",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels-Central",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008813003",
+        "id": "BE.NMBS.008813003",
+        "name": "Brussels-Central",
+        "locationX": "4.356801",
+        "locationY": "50.845658",
+        "standardname": "Brussel-Centraal/Bruxelles-Central"
+       },
+       "scheduledArrivalTime": "1798450320",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798450380",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798450620",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798450800",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261228/IC409",
+    "direction": {
+     "name": "Welkenraedt"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798451700",
+    "vehicle": "BE.NMBS.IC409",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC409",
+     "shortname": "IC 409",
+     "number": "409",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC409"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Welkenraedt"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261228/IC409"
+   },
+   "duration": "3540",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "4",
+   "departure": {
+    "delay": "0",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798448400",
+    "vehicle": "BE.NMBS.IC1509",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC1509",
+     "shortname": "IC 1509",
+     "number": "1509",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC1509"
+    },
+    "platform": "11",
+    "platforminfo": {
+     "name": "11",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "3",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-South/Brussels-Midi",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814001",
+        "id": "BE.NMBS.008814001",
+        "name": "Brussels-South/Brussels-Midi",
+        "locationX": "4.336531",
+        "locationY": "50.835707",
+        "standardname": "Brussel-Zuid/Bruxelles-Midi"
+       },
+       "scheduledArrivalTime": "1798450020",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798450560",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels-Central",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008813003",
+        "id": "BE.NMBS.008813003",
+        "name": "Brussels-Central",
+        "locationX": "4.356801",
+        "locationY": "50.845658",
+        "standardname": "Brussel-Centraal/Bruxelles-Central"
+       },
+       "scheduledArrivalTime": "1798450800",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798450860",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798451100",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798451280",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261228/IC1509",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798452240",
+    "vehicle": "BE.NMBS.IC1509",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC1509",
+     "shortname": "IC 1509",
+     "number": "1509",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC1509"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261228/IC1509"
+   },
+   "duration": "3840",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "5",
+   "departure": {
+    "delay": "0",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798449960",
+    "vehicle": "BE.NMBS.IC509",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC509",
+     "shortname": "IC 509",
+     "number": "509",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC509"
+    },
+    "platform": "10",
+    "platforminfo": {
+     "name": "10",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "3",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-South/Brussels-Midi",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008814001",
+        "id": "BE.NMBS.008814001",
+        "name": "Brussels-South/Brussels-Midi",
+        "locationX": "4.336531",
+        "locationY": "50.835707",
+        "standardname": "Brussel-Zuid/Bruxelles-Midi"
+       },
+       "scheduledArrivalTime": "1798451580",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798451760",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels-Central",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008813003",
+        "id": "BE.NMBS.008813003",
+        "name": "Brussels-Central",
+        "locationX": "4.356801",
+        "locationY": "50.845658",
+        "standardname": "Brussel-Centraal/Bruxelles-Central"
+       },
+       "scheduledArrivalTime": "1798452000",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798452060",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "2",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798452300",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798452480",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8892007/20261228/IC509",
+    "direction": {
+     "name": "Eupen"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798453380",
+    "vehicle": "BE.NMBS.IC509",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC509",
+     "shortname": "IC 509",
+     "number": "509",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC509"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Eupen"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261228/IC509"
+   },
+   "duration": "3420",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  }
+ ]
+}

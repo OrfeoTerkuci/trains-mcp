@@ -1,0 +1,277 @@
+{
+ "version": "1.4",
+ "timestamp": "1798114740",
+ "station": "Brussels-South/Brussels-Midi",
+ "stationinfo": {
+  "@id": "http://irail.be/stations/NMBS/008814001",
+  "id": "BE.NMBS.008814001",
+  "name": "Brussels-South/Brussels-Midi",
+  "locationX": "4.336531",
+  "locationY": "50.835707",
+  "standardname": "Brussel-Zuid/Bruxelles-Midi"
+ },
+ "departures": {
+  "number": "51",
+  "departure": [
+   {
+    "id": "0",
+    "station": "Paris Nord",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008727100",
+     "id": "BE.NMBS.008727100",
+     "name": "Paris Nord",
+     "locationX": "2.333333",
+     "locationY": "48.866667",
+     "standardname": "Paris Nord"
+    },
+    "time": "1798114380",
+    "delay": "0",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.EUR9340",
+    "vehicleinfo": {
+     "name": "BE.NMBS.EUR9340",
+     "shortname": "EUR 9340",
+     "number": "9340",
+     "type": "EUR",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/EUR9340"
+    },
+    "platform": "6",
+    "platforminfo": {
+     "name": "6",
+     "normal": "0"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/EUR9340"
+   },
+   {
+    "id": "1",
+    "station": "Charleroi-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008872009",
+     "id": "BE.NMBS.008872009",
+     "name": "Charleroi-Central",
+     "locationX": "4.438567",
+     "locationY": "50.40471",
+     "standardname": "Charleroi-Central"
+    },
+    "time": "1798114500",
+    "delay": "0",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC2034",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2034",
+     "shortname": "IC 2034",
+     "number": "2034",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2034"
+    },
+    "platform": "21",
+    "platforminfo": {
+     "name": "21",
+     "normal": "1"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/IC2034"
+   },
+   {
+    "id": "2",
+    "station": "Denderleeuw",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008895802",
+     "id": "BE.NMBS.008895802",
+     "name": "Denderleeuw",
+     "locationX": "4.071825",
+     "locationY": "50.891925",
+     "standardname": "Denderleeuw"
+    },
+    "time": "1798114740",
+    "delay": "0",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.S32284",
+    "vehicleinfo": {
+     "name": "BE.NMBS.S32284",
+     "shortname": "S3 2284",
+     "number": "2284",
+     "type": "S3",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/S32284"
+    },
+    "platform": "10",
+    "platforminfo": {
+     "name": "10",
+     "normal": "1"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/S32284"
+   },
+   {
+    "id": "3",
+    "station": "Antwerp-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008821006",
+     "id": "BE.NMBS.008821006",
+     "name": "Antwerp-Central",
+     "locationX": "4.421101",
+     "locationY": "51.2172",
+     "standardname": "Antwerpen-Centraal"
+    },
+    "time": "1798114800",
+    "delay": "0",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC4512",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC4512",
+     "shortname": "IC 4512",
+     "number": "4512",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC4512"
+    },
+    "platform": "20",
+    "platforminfo": {
+     "name": "20",
+     "normal": "1"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/IC4512"
+   },
+   {
+    "id": "5",
+    "station": "Ghent-Sint-Pieters",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008892007",
+     "id": "BE.NMBS.008892007",
+     "name": "Ghent-Sint-Pieters",
+     "locationX": "3.710675",
+     "locationY": "51.035896",
+     "standardname": "Gent-Sint-Pieters"
+    },
+    "time": "1798115040",
+    "delay": "60",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.IC2234",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2234",
+     "shortname": "IC 2234",
+     "number": "2234",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2234"
+    },
+    "platform": "13",
+    "platforminfo": {
+     "name": "13",
+     "normal": "0"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/IC2234"
+   },
+   {
+    "id": "6",
+    "station": "Nivelles",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008814209",
+     "id": "BE.NMBS.008814209",
+     "name": "Nivelles",
+     "locationX": "4.335065",
+     "locationY": "50.599641",
+     "standardname": "Nivelles"
+    },
+    "time": "1798115100",
+    "delay": "60",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.S11984",
+    "vehicleinfo": {
+     "name": "BE.NMBS.S11984",
+     "shortname": "S1 1984",
+     "number": "1984",
+     "type": "S1",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/S11984"
+    },
+    "platform": "21",
+    "platforminfo": {
+     "name": "21",
+     "normal": "1"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/S11984"
+   },
+   {
+    "id": "7",
+    "station": "Köln Hbf",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008015458",
+     "id": "BE.NMBS.008015458",
+     "name": "Köln Hbf",
+     "locationX": "6.958823",
+     "locationY": "50.942721",
+     "standardname": "Köln Hbf"
+    },
+    "time": "1798115100",
+    "delay": "0",
+    "canceled": "0",
+    "left": "0",
+    "isExtra": "0",
+    "vehicle": "BE.NMBS.EUR9435",
+    "vehicleinfo": {
+     "name": "BE.NMBS.EUR9435",
+     "shortname": "EUR 9435",
+     "number": "9435",
+     "type": "EUR",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/EUR9435"
+    },
+    "platform": "5",
+    "platforminfo": {
+     "name": "5",
+     "normal": "0"
+    },
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/EUR9435"
+   }
+  ]
+ }
+}

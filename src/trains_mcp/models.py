@@ -15,6 +15,10 @@ type Direction = Literal["departures", "arrivals"]
 
 type Crowding = Literal["low", "medium", "high"]
 
+type TrainStatus = Literal["scheduled", "not_departed", "running", "arrived", "cancelled"]
+
+type Progress = Literal["upcoming", "arrived", "departed"]
+
 type DisruptionKind = Literal["disturbance", "planned"]
 
 
@@ -49,15 +53,18 @@ class StationMatches(OutputModel):
     stations: list[StationMatch] = Field(description="Best match first.")
 
 
-class Stop(OutputModel):
-    """When and where a train calls at a station."""
-
+class StopTime(OutputModel):
     scheduled: AwareDatetime
     expected: AwareDatetime | None = Field(
         description="Scheduled time plus the current delay; None if cancelled."
     )
     delay_minutes: int
     cancelled: bool
+
+
+class Stop(StopTime):
+    """When and where a train calls at a station."""
+
     platform: str | None = Field(description="None if not known yet.")
     platform_changed: bool = Field(description="True if this isn't the usual platform.")
 
@@ -126,6 +133,48 @@ class TripPlan(OutputModel):
     as_of: AwareDatetime = Field(description="When iRail produced this data.")
     total: int = Field(description="Trips iRail returned, also those past the limit.")
     trips: list[Trip] = Field(description="Earliest first.")
+
+
+class TrainStop(OutputModel):
+    station: StationRef
+    arrival: StopTime | None = Field(description="None at the first stop.")
+    departure: StopTime | None = Field(description="None at the last stop.")
+    platform: str | None = Field(description="None if not known yet.")
+    platform_changed: bool = Field(description="True if this isn't the usual platform.")
+    extra: bool = Field(description="True if this stop isn't in the train's normal timetable.")
+    progress: Progress | None = Field(
+        description=(
+            "arrived means it's standing there, or that its run ended there. None if the stop is "
+            "cancelled, or the data isn't live."
+        )
+    )
+
+
+class TrainRun(OutputModel):
+    train: str = Field(description="Type and number, e.g. IC 433.")
+    as_of: AwareDatetime = Field(description="When iRail produced this data.")
+    live: bool = Field(
+        description=(
+            "False for another day than today: that is only the timetable, so a delay of 0 doesn't "
+            "mean the train will be on time."
+        )
+    )
+    status: TrainStatus = Field(
+        description="scheduled for another day than today. cancelled if it doesn't run at all."
+    )
+    last_stop: TrainStop | None = Field(
+        description=(
+            "The last stop it reached. Where the train is after that isn't known. None if it "
+            "hasn't departed, is cancelled, or the data isn't live."
+        )
+    )
+    next_stop: TrainStop | None = Field(
+        description=(
+            "The next stop it will make. None if it has arrived, is cancelled, or the data isn't "
+            "live."
+        )
+    )
+    stops: list[TrainStop] = Field(description="All stops in order, also the cancelled ones.")
 
 
 class Link(OutputModel):

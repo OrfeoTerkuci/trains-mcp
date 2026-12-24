@@ -50,7 +50,7 @@ def error_text(result: CallToolResult) -> str:
 
 async def test_lists_the_tools(client: Client) -> None:
     tools = {t.name: t for t in (await client.list_tools()).tools}
-    assert set(tools) == {"find_station", "next_trains", "plan_trip", "disruptions"}
+    assert set(tools) == {"find_station", "next_trains", "plan_trip", "follow_train", "disruptions"}
     for tool in tools.values():
         assert tool.description is not None
         assert tool.annotations is not None
@@ -133,6 +133,19 @@ async def test_plan_trip(
     assert len(result["trips"]) == 1
 
 
+async def test_follow_train(client: Client, respx_mock: respx.MockRouter) -> None:
+    route = mock_irail(respx_mock, "/vehicle", "train_running")
+    result = await call(client, "follow_train", train="EC 9250", language="nl")
+    assert route.calls.last.request.url.params["lang"] == "nl"
+    assert (result["train"], result["status"]) == ("EC 9250", "running")
+    assert result["next_stop"]["arrival"] == {
+        "scheduled": "2026-12-24T17:16:00+01:00",
+        "expected": "2026-12-24T17:16:00+01:00",
+        "delay_minutes": 0,
+        "cancelled": False,
+    }
+
+
 class TestDisruptions:
     @pytest.fixture(autouse=True)
     def messages(self, respx_mock: respx.MockRouter) -> None:
@@ -184,6 +197,9 @@ class TestDisruptions:
             },
             "not both",
         ),
+        ("follow_train", {"train": "S1"}, "'S1' is not a train"),
+        ("follow_train", {"train": "IC 2607", "date": "tomorrow"}, "date"),
+        ("follow_train", {"train": "IC 2607", "date": "2026-01-05"}, "in the past"),
         ("disruptions", {"language": "es"}, "language"),
     ],
 )

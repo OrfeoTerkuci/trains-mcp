@@ -30,6 +30,15 @@ S_HERTOGENBOSCH = "BE.NMBS.008400319"
 # To record again, pick a date and a route from the current disturbances.
 WORKS_DATE = "060227"
 
+# Trains in each state the tests need, with the stops to keep. To record again, look for
+# trains in the same state on the station boards.
+TRAINS = {
+    "train_running": ("EC 9250", slice(None)),  # standing at a station
+    "train_part_cancelled": ("S10 2066", slice(11, 19)),  # the first stops are cancelled
+    "train_cut_off": ("EUR 9363", slice(None)),  # all stops but the first are cancelled
+    "train_finished": ("IC 3630", slice(4)),  # arrived over five hours ago
+}
+
 
 def get(client: httpx.Client, path: str, **params: str) -> httpx.Response:
     time.sleep(PAUSE_SECONDS)
@@ -81,9 +90,20 @@ def record(client: httpx.Client) -> None:
     works["connection"] = works["connection"][:1]
     write("trips_alert.json", works)
 
+    for name, (train, kept_stops) in TRAINS.items():
+        write_train(name, ok(get(client, "/vehicle", id=train)), kept_stops)
+    timetable = ok(get(client, "/vehicle", id="IC 3638", date=monday["date"]))
+    write_train("train_other_day", timetable, slice(3))
+    write("unknown_train.json", get(client, "/vehicle", id="IC 999999").json())
+
     write("disturbances.json", ok(get(client, "/disturbances")))
     write("no_trip.json", get(client, "/connections", **{**trip, "to": S_HERTOGENBOSCH}).json())
     write("unknown_station.json", get(client, "/liveboard", id="BE.NMBS.009999999").json())
+
+
+def write_train(name: str, data: dict[str, Any], kept_stops: slice) -> None:
+    data["stops"]["stop"] = data["stops"]["stop"][kept_stops]
+    write(f"{name}.json", data)
 
 
 def write(name: str, data: dict[str, Any], *, one_line_items: str | None = None) -> None:

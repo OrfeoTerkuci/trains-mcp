@@ -31,6 +31,11 @@ BRUSSELS = ZoneInfo("Europe/Brussels")
 
 STATION_ID = re.compile(r"BE\.NMBS\.\d{9}")
 
+# The end of a train's name: "2607" in "IC 2607", or "IC2607" when written together. iRail
+# finds a train by the number alone, but only iRail can tell where it starts in "S53687".
+# "S1" on its own is a line, not a train.
+TRAIN_NUMBER = re.compile(r"(?:^|[\s.-])(?!S\d{1,2}$)(\d{1,6}|[A-Z]+\d{1,7})$")
+
 # iRail answers with a server error for dates outside the timetable it has. It doesn't
 # say how far that goes, so past this distance the error mentions the date as a possible cause.
 FAR_DATE = timedelta(days=60)

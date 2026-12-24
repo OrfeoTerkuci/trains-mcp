@@ -1,0 +1,218 @@
+{
+ "version": "1.4",
+ "timestamp": "1798128195",
+ "vehicle": "BE.NMBS.EUR9363",
+ "vehicleinfo": {
+  "name": "BE.NMBS.EUR9363",
+  "shortname": "EUR 9363",
+  "number": "9363",
+  "type": "EUR",
+  "locationX": "2.333333",
+  "locationY": "48.866667",
+  "@id": "http://irail.be/vehicle/EUR9363"
+ },
+ "stops": {
+  "number": "6",
+  "stop": [
+   {
+    "id": "0",
+    "station": "Paris Nord",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008727100",
+     "id": "BE.NMBS.008727100",
+     "name": "Paris Nord",
+     "locationX": "2.333333",
+     "locationY": "48.866667",
+     "standardname": "Paris Nord"
+    },
+    "time": "1798125840",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798125840",
+    "scheduledArrivalTime": "1798125840",
+    "delay": "-60",
+    "canceled": "0",
+    "departureDelay": "-60",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "1",
+    "arrived": "1",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8727100/20261224/EUR9363"
+   },
+   {
+    "id": "1",
+    "station": "Brussels-South/Brussels-Midi",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008814001",
+     "id": "BE.NMBS.008814001",
+     "name": "Brussels-South/Brussels-Midi",
+     "locationX": "4.336531",
+     "locationY": "50.835707",
+     "standardname": "Brussel-Zuid/Bruxelles-Midi"
+    },
+    "time": "1798131180",
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798131180",
+    "scheduledArrivalTime": "1798130820",
+    "delay": "0",
+    "canceled": "1",
+    "departureDelay": "0",
+    "departureCanceled": "1",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "1",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8814001/20261224/EUR9363"
+   },
+   {
+    "id": "2",
+    "station": "Antwerp-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008821006",
+     "id": "BE.NMBS.008821006",
+     "name": "Antwerp-Central",
+     "locationX": "4.421101",
+     "locationY": "51.2172",
+     "standardname": "Antwerpen-Centraal"
+    },
+    "time": "1798133400",
+    "platform": "22",
+    "platforminfo": {
+     "name": "22",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798133400",
+    "scheduledArrivalTime": "1798133220",
+    "delay": "0",
+    "canceled": "1",
+    "departureDelay": "0",
+    "departureCanceled": "1",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "1",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8821006/20261224/EUR9363"
+   },
+   {
+    "id": "3",
+    "station": "Rotterdam CS",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008400530",
+     "id": "BE.NMBS.008400530",
+     "name": "Rotterdam CS",
+     "locationX": "4.5",
+     "locationY": "51.916667",
+     "standardname": "Rotterdam CS"
+    },
+    "time": "1798135560",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798135560",
+    "scheduledArrivalTime": "1798135320",
+    "delay": "0",
+    "canceled": "1",
+    "departureDelay": "0",
+    "departureCanceled": "1",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "1",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8400530/20261224/EUR9363"
+   },
+   {
+    "id": "4",
+    "station": "Schiphol",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008400561",
+     "id": "BE.NMBS.008400561",
+     "name": "Schiphol",
+     "locationX": "4.75",
+     "locationY": "52.3",
+     "standardname": "Schiphol"
+    },
+    "time": "1798137360",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798137360",
+    "scheduledArrivalTime": "1798137180",
+    "delay": "0",
+    "canceled": "1",
+    "departureDelay": "0",
+    "departureCanceled": "1",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "1",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8400561/20261224/EUR9363"
+   },
+   {
+    "id": "5",
+    "station": "Amsterdam CS",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008400058",
+     "id": "BE.NMBS.008400058",
+     "name": "Amsterdam CS",
+     "locationX": "4.916667",
+     "locationY": "52.35",
+     "standardname": "Amsterdam Centraal"
+    },
+    "time": "1798138200",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798138200",
+    "scheduledArrivalTime": "1798138200",
+    "delay": "0",
+    "canceled": "1",
+    "departureDelay": "0",
+    "departureCanceled": "1",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "1",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0"
+   }
+  ]
+ }
+}

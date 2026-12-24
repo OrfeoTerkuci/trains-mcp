@@ -1,0 +1,121 @@
+{
+ "version": "1.4",
+ "timestamp": "1798128198",
+ "vehicle": "BE.NMBS.IC3638",
+ "vehicleinfo": {
+  "name": "BE.NMBS.IC3638",
+  "shortname": "IC 3638",
+  "number": "3638",
+  "type": "IC",
+  "locationX": "5.497685",
+  "locationY": "50.967057",
+  "@id": "http://irail.be/vehicle/IC3638"
+ },
+ "stops": {
+  "number": "19",
+  "stop": [
+   {
+    "id": "0",
+    "station": "Genk",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008831765",
+     "id": "BE.NMBS.008831765",
+     "name": "Genk",
+     "locationX": "5.497685",
+     "locationY": "50.967057",
+     "standardname": "Genk"
+    },
+    "time": "1798469820",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798469820",
+    "scheduledArrivalTime": "1798469820",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8831765/20261228/IC3638"
+   },
+   {
+    "id": "1",
+    "station": "Bokrijk",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008831781",
+     "id": "BE.NMBS.008831781",
+     "name": "Bokrijk",
+     "locationX": "5.408386",
+     "locationY": "50.955812",
+     "standardname": "Bokrijk"
+    },
+    "time": "1798470240",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798470240",
+    "scheduledArrivalTime": "1798470180",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8831781/20261228/IC3638"
+   },
+   {
+    "id": "2",
+    "station": "Kiewit",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008832375",
+     "id": "BE.NMBS.008832375",
+     "name": "Kiewit",
+     "locationX": "5.350226",
+     "locationY": "50.954841",
+     "standardname": "Kiewit"
+    },
+    "time": "1798470540",
+    "platform": "?",
+    "platforminfo": {
+     "name": "?",
+     "normal": "1"
+    },
+    "scheduledDepartureTime": "1798470540",
+    "scheduledArrivalTime": "1798470480",
+    "delay": "0",
+    "canceled": "0",
+    "departureDelay": "0",
+    "departureCanceled": "0",
+    "arrivalDelay": "0",
+    "arrivalCanceled": "0",
+    "left": "0",
+    "arrived": "0",
+    "isExtraStop": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    },
+    "departureConnection": "http://irail.be/connections/8832375/20261228/IC3638"
+   }
+  ]
+ }
+}

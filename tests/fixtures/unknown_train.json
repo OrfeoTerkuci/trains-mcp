@@ -1,0 +1,6 @@
+{
+ "exception": "JourneyNotFoundException",
+ "message": "Could not find journey with id 'IC 999999' at 2026-12-24T00:00. JourneyDetailRef not found",
+ "at": "NmbsRivRawDataRepository.java:139",
+ "stackTrace": []
+}

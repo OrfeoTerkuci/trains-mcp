@@ -1,6 +1,6 @@
 """Times are Belgian local time: read as such when they come in, with an offset going out."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Annotated
 
 from pydantic import BeforeValidator
@@ -16,6 +16,8 @@ def _date_and_time(value: object) -> object:
     raise ValueError("give a date and a time, e.g. 2026-12-28T09:00")
 
 
+type Day = date
+
 type When = Annotated[datetime, BeforeValidator(_date_and_time)]
 
 
@@ -30,6 +32,10 @@ def to_brussels(value: datetime) -> datetime:
             "daylight saving time starts."
         )
     return local
+
+
+def today() -> date:
+    return datetime.now(BRUSSELS).date()
 
 
 def from_unix(seconds: int) -> datetime:

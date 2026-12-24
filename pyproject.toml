@@ -1,0 +1,92 @@
+[project]
+name = "trains-mcp"
+version = "0.1.0"
+description = "MCP server for Belgian trains: stations, live departures, trip planning and disruptions, from iRail."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Orfeo Terkuci" }]
+requires-python = ">=3.13"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "anyio>=4.9",
+    "cachetools>=8",
+    "httpx>=0.28",
+    "mcp>=2.3,<3",
+    "pydantic>=2.11",
+    "tzdata>=2026.1; sys_platform == 'win32'",
+]
+
+[project.scripts]
+trains-mcp = "trains_mcp.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "respx>=0.23",
+    "ruff>=0.17",
+    "ty>=1.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PIE", "RET", "PTH", "PERF",
+    "FURB", "PGH", "ERA",
+    "T20",   # no print(): stdout carries the MCP protocol
+    "DTZ",   # no naive datetimes
+    "ASYNC", # no blocking calls in async code
+    "S",     # bandit subset
+    "BLE",   # no blind `except Exception`
+    "TRY",   # exception anti-patterns
+    "LOG", "G", # logging calls
+    "A",     # builtin shadowing
+    "ARG",   # unused arguments
+    "TC",    # typing-only imports
+    "PT",    # pytest style
+]
+ignore = [
+    "TRY003", # error messages carry context for the model; a class per message is overkill
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ARG"]
+"scripts/**" = ["T20"]
+"src/trains_mcp/commands.py" = ["T20"] # check prints; the server never loads this file
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+include = ["src", "tests", "scripts"]
+
+[tool.ty.rules]
+missing-type-argument = "error"
+truthiness-test-of-none-union = "error"
+possibly-unresolved-reference = "error"
+possibly-missing-attribute = "error"
+possibly-missing-import = "error"
+redundant-condition-strict = "error"
+missing-override-decorator = "error"
+dynamic-function-decorator-return = "error"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
+blanket-ignore-comment = "error"
+missing-direct-dependency = "error"
